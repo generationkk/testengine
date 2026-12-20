@@ -1,3 +1,5 @@
+use crate::components::chanels::{CompName, Event};
+
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub enum DynError {
@@ -60,5 +62,17 @@ impl From<()> for Data {
 impl From<Vec<Data>> for Data {
     fn from(value: Vec<Data>) -> Self {
         Self::Set(value)
+    }
+}
+impl Into<Event> for Data {
+    fn into(self) -> Event {
+        match self {
+            Self::Set(x) => match x.as_slice() {
+                [Self::Str(sender), Self::Str(n), data] => 
+                    Event::new(n, data.clone()).sign(CompName(sender)),                             // remove clone
+                _ => Event::new("invalid event", Self::Nil).sign(CompName("error"))
+            },
+            _ => Event::new("invalid event", Self::Nil).sign(CompName("error"))
+        }
     }
 }

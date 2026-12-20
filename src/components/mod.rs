@@ -4,7 +4,7 @@ use crate::components::{chanels::{CompName, Chanel, EventName, Event, MethodName
 
 pub mod chanels;
 pub mod datatype;
-
+pub mod scripts;
 pub trait CompCell: Debug {
     fn apply(&mut self, n: MethodName, d: Data) -> Vec<Event>;
     fn name(&self) -> CompName;
